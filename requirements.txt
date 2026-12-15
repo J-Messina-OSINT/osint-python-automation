@@ -1,1 +1,6 @@
-requirements.txt
+# Core scripts in this repository run on Python 3.10+ standard libraries.
+# Install these optional packages when routing live requests over Tor/SOCKS5
+# or using python-dotenv in production workflows.
+httpx>=0.27.0
+httpx-socks>=0.9.0
+python-dotenv>=1.0.1
