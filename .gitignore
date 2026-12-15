@@ -1,0 +1,29 @@
+# Secrets & local environment config
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Raw operational captures & logs (allow synthetic fixtures only)
+raw_data/
+output/
+*.jsonl
+!fixtures/*.jsonl
+*.csv
+!fixtures/*.csv
+*.db
+*.sqlite
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
