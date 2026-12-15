@@ -1,0 +1,7 @@
+# Synthetic Passive Collection Notes (RFC 2606 / RFC 5737)
+Target domain observed: vanguard-maritime.example and portal.vanguard-maritime.example
+Defanged brochure mirror: hxxps://cdn.meridian-freight[.]example/capabilities_2026.pdf
+Local file archived: capabilities_2026.pdf (should NOT be flagged as a domain)
+Relay IPs seen in passive DNS: 198.51.100.42, 203.0.113.19
+Commit email extracted from .patch: dkoval.ops[@]mail[.]example
+Artifact SHA-256: 4f9a2c8e1d7b6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a10
