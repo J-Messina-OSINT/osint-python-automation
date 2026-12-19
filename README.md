@@ -3,6 +3,9 @@
 **Repeatable, OPSEC-safe Python automation for open-source collection, chain-of-custody hashing, indicator hygiene, and structured reporting.**
 
 **Ecosystem:** [Start Here: OSINT](https://github.com/J-Messina-OSINT/osint-start-here) *(Foundations Hub)* | `osint-python-automation` *(Automation Spoke)* | [Slavic OSINT](https://github.com/J-Messina-OSINT/slavic-osint-start-here) *(Language Spoke)* | [Distributed RF OSINT](https://github.com/J-Messina-OSINT/distributed-rf-osint) *(RF/SDR Spoke)* | [Russian Dark-Web CTI](https://github.com/J-Messina-OSINT/ru-darkweb-cti) *(CTI Flagship)*
+
+**Publication:** Long-form walkthroughs and tradecraft essays live on **[Signal & Source](https://jmessinaosint.substack.com/)**.
+
 ---
 
 ## Why This Repo Exists
