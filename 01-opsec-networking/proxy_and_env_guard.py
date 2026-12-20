@@ -7,6 +7,7 @@ Pre-flight OPSEC guardrails for proxy routing and secret management.
 """
 
 import os
+import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -34,10 +35,16 @@ def check_gitignore_protects_env(repo_root: Path) -> bool:
     return ".env" in lines
 
 
-def load_local_env(env_path: Path) -> int:
+def load_local_env(env_path: Path, *, check_gitignore: bool = True) -> int:
     """Minimal standard-library .env loader (does not overwrite existing env vars)."""
     if not env_path.exists():
         return 0
+    if check_gitignore and env_path.name == ".env":
+        if not check_gitignore_protects_env(env_path.resolve().parent):
+            print(
+                f"[WARN] OPSEC: '{env_path.name}' is not listed in .gitignore under {env_path.resolve().parent.name}/.",
+                file=sys.stderr,
+            )
     loaded = 0
     for raw_line in env_path.read_text(encoding="utf-8").splitlines():
         line = raw_line.strip()

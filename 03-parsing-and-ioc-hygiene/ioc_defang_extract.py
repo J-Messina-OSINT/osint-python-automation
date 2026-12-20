@@ -26,7 +26,8 @@ SHA256_RE = re.compile(r"\b[a-f0-9]{64}\b", re.I)
 # Prevent local filenames from being misclassified as hostnames
 IGNORED_EXTENSIONS = {
     "pdf", "txt", "csv", "json", "jsonl", "html", "htm", "md", "py",
-    "doc", "docx", "xls", "xlsx", "ppt", "pptx", "zip", "png", "jpg", "jpeg",
+    "doc", "docx", "xls", "xlsx", "ppt", "pptx", "zip", "gz", "tar",
+    "png", "jpg", "jpeg", "patch", "sh", "yml", "yaml", "xml",
 }
 
 
