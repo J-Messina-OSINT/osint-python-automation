@@ -9,6 +9,7 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -16,8 +17,39 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "03-parsing-and-ioc-hygiene"))
 
-from ioc_defang_extract import extract_iocs  # noqa: E402
+from ioc_defang_extract import (  # noqa: E402
+    DOMAIN_RE,
+    EMAIL_RE,
+    IGNORED_EXTENSIONS,
+    IPV4_RE,
+    URL_RE,
+    defang,
+    extract_iocs,
+)
 from jsonl_deduplicator import deduplicate_jsonl  # noqa: E402
+
+
+def defang_text(text: str) -> str:
+    """Defang live URLs, emails, IPv4 addresses, and domains inside prose."""
+
+    def _defang_url(match: re.Match[str]) -> str:
+        raw = match.group(0)
+        stripped = raw.rstrip(".,;)")
+        trail = raw[len(stripped):]
+        return defang(stripped) + trail
+
+    def _defang_domain(match: re.Match[str]) -> str:
+        candidate = match.group(0)
+        tld = candidate.rsplit(".", 1)[-1].lower()
+        if tld in IGNORED_EXTENSIONS:
+            return candidate
+        return defang(candidate)
+
+    out = URL_RE.sub(_defang_url, text)
+    out = EMAIL_RE.sub(lambda m: defang(m.group(0)), out)
+    out = IPV4_RE.sub(lambda m: defang(m.group(0)), out)
+    out = DOMAIN_RE.sub(_defang_domain, out)
+    return out
 
 
 def render_brief(
@@ -28,6 +60,7 @@ def render_brief(
     tlp: str,
     analyst: str,
 ) -> str:
+    """Render a TLP 2.0 BLUF Markdown brief with defanged summaries and IOCs."""
     now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     combined_text = "\n".join(
         f"{r.get('source_url', '')} {r.get('summary', '')}" for r in records
@@ -35,7 +68,7 @@ def render_brief(
     iocs = extract_iocs(combined_text, defang_output=True)
 
     lines = [
-        f"# OSINT Brief — `{report_id}`",
+        f"# OSINT Brief: `{report_id}`",
         "",
         "| Field | Value |",
         "| :--- | :--- |",
@@ -65,7 +98,7 @@ def render_brief(
         ts = r.get("collected_utc", "N/A")
         grade = r.get("admiralty_grade", "F6")
         src = r.get("source_type", "unknown")
-        summary = str(r.get("summary", "")).replace("|", "\\|")
+        summary = defang_text(str(r.get("summary", ""))).replace("|", "\\|")
         sha_prefix = str(r.get("raw_sha256", ""))[:12]
         lines.append(f"| `{eid}` | `{ts}` | `{grade}` | `{src}` | {summary} | `{sha_prefix}` |")
 
@@ -87,6 +120,7 @@ def render_brief(
 
 
 def main() -> None:
+    """Parse CLI arguments and write the generated Markdown brief."""
     parser = argparse.ArgumentParser(description="Generate a BLUF Markdown brief from JSONL evidence.")
     parser.add_argument("input_jsonl", type=Path, help="Input evidence JSONL file.")
     parser.add_argument("--out", type=Path, default=Path("raw_data/bluf_brief.md"), help="Output Markdown path.")

@@ -36,7 +36,7 @@ Most OSINT tutorials jump straight into brittle web scrapers that hammer targets
 Most scripts rely exclusively on Python 3.10+ standard libraries. Optional networking packages are listed in `requirements.txt`.
 
 ```bash
-git clone [https://github.com/J-Messina-OSINT/osint-python-automation.git](https://github.com/J-Messina-OSINT/osint-python-automation.git)
+git clone https://github.com/J-Messina-OSINT/osint-python-automation.git
 cd osint-python-automation
 python 03-parsing-and-ioc-hygiene/ioc_defang_extract.py fixtures/sample_raw_notes.txt
 ```
@@ -45,7 +45,7 @@ python 03-parsing-and-ioc-hygiene/ioc_defang_extract.py fixtures/sample_raw_note
 
 ## Operational Boundaries
 
-* **Passive Only:** Scripts are designed for passive lookups, local file processing, and authorized API queries—never active scanning, brute-forcing, or bypassing authentication.
+* **Passive Only:** Scripts are designed for passive lookups, local file processing, and authorized API queries: never active scanning, brute-forcing, or bypassing authentication.
 * **No Secrets in Git:** API keys, proxy credentials, and raw operational captures belong in `.env` and `raw_data/` (blocked via `.gitignore`).
 
 ---
